@@ -21,8 +21,8 @@ def init_db():
         )
     ''')
 
-conn.commit()
-conn.close()
+    conn.commit()
+    conn.close()
 
 def insert_data(nama,bio,fis,ing,prediksi):
     conn = sqlite3.connect(DB_FILE)
@@ -46,7 +46,7 @@ def predict_fakultas(biologi, fisika, inggris):
     if biologi > fisika and biologi > inggris:
         return "KEDOKTERAN"
     elif fisika > biologi and fisika > inggris:
-        return "Teknik"\
+        return "Teknik"
     elif inggris > biologi and inggris > fisika:
         return "Bahasa"
     else:
